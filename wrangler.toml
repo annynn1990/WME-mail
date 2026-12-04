@@ -1,0 +1,9 @@
+name = "wme-mail"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wme-mail-db"
+database_id = "7079a52a-f4f6-4d50-952b-53449e7e25e5"
