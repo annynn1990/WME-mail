@@ -8,7 +8,7 @@ CREATE INDEX IF NOT EXISTS idx_rate_limits_ip_time ON rate_limits(ip_hash,create
 -- Default temporary passwords are 1 through 12; first login forces change.
 INSERT OR IGNORE INTO mailboxes(id,password_salt,password_hash,password_iterations,must_change) VALUES
 (1,'3ed021298132d49ff074ab4822816c96','496316a55a552f2a792ffb50635b3ad56dd620add8cbfae8aa2bf8857b904546',310000,1),
-(2,'2f5c5a96ebf6e0e35cb1ea556e8d69fd','c4927f3d8d09115addddbf5b2e6e8b8167046446c564c7fddddbe8e14fd6689640',310000,1),
+(2,'2f5c5a96ebf6e0e35cb1ea556e8d69fd','c4927f3d8d09115addddbf5b2e6e8b8167046446c564c7fdddb8e14fd6689640',310000,1),
 (3,'d993fe5b18bb0728d12da93e2c5a80e7','f8f010548209da17a726e0b551a79c90cadbfd814424da24e685a3c498b4ff71',310000,1),
 (4,'f3fccb101288b7e31c51d0f645983b98','38205acd3da4796d6843786e7e4f7cff756406a32d2f49682fe564ce81889347',310000,1),
 (5,'0f9b657c822e8c5aef5e1c0555afe9ae','92b20ffa813f1bf5b2fa4bb83adb5c91765ae6176a426b24c72bb3c759ad2a38',310000,1),
