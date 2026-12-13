@@ -147,6 +147,56 @@ button{color:inherit}
 @media(max-width:620px){body{padding:13px 9px 27px}.masthead{padding-bottom:15px}.masthead-right{font-size:8px;letter-spacing:.08em}.hero{padding:25px 3px 17px}.hero-seal{min-width:96px;padding:9px}.hero-seal strong{font-size:16px}.hero-seal span{font-size:7px}.cabinet{padding:14px 11px;border-radius:5px}.cabinet-inner{padding:13px 9px 11px}.cabinet-heading{align-items:start;flex-direction:column;gap:6px;padding-bottom:12px}.box-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.box-inner{min-height:160px;margin:4px;padding:9px 7px 8px}.box-door{height:72px;margin:9px 2px 7px}.nameplate{font-size:11px}.box-foot{font-size:7px}.cabinet-bottom{align-items:stretch;flex-direction:column}.deposit-btn{justify-content:center}.bottom-note{font-size:8px}.footer{font-size:8px}.overlay{padding:8px}.dialog{padding:22px 17px;max-height:94vh}.dialog:before{inset:8px}.dialog h2{font-size:21px}.field-row{grid-template-columns:1fr;gap:0}.envelope-card{grid-template-columns:68px minmax(0,1fr);gap:11px;padding:9px}.envelope-art{height:57px}.envelope-date{grid-column:2;text-align:left}.letter-sheet{padding:24px 19px;min-height:320px}.letter-watermark{right:22px;top:21px;width:48px;height:48px}.letter-fields{grid-template-columns:1fr}.key-stage{height:115px}.key{left:calc(50% - 142px);width:140px}.lock-face{left:calc(50% + 22px)}}
 @media(max-width:380px){.brand-name{font-size:10px}.brand-mark{width:35px;height:35px}.masthead-right{display:none}.box-inner{min-height:149px}.box-door{height:64px}.box-topline{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Four-stage physical post experience */
+.process-rail{position:relative;margin:0 4px 22px;padding:14px 17px 16px;border:1px solid rgba(204,169,99,.3);background:linear-gradient(115deg,rgba(34,38,29,.94),rgba(18,23,18,.9));box-shadow:0 10px 25px #0004,inset 0 1px #fff1}
+.process-rail:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#d7b66d88,transparent)}
+.process-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;color:#b89b62;font:8px Arial,sans-serif;letter-spacing:.2em}
+.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.process-step{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 9px;border:1px solid rgba(196,164,101,.2);background:linear-gradient(135deg,#2c3025,#1a211a 72%);box-shadow:inset 0 1px #fff1}
+.process-step i{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #9a7940;border-radius:50%;background:radial-gradient(circle at 30% 25%,#65502c,#211c13 72%);color:#e5ca8a;font:10px Georgia,serif;font-style:normal;box-shadow:0 0 0 3px #171c18,0 0 0 4px #806132}
+.process-step b{display:block;overflow:hidden;color:#e4d2a8;font-size:11px;font-weight:400;letter-spacing:.08em;white-space:nowrap;text-overflow:ellipsis}
+.process-step small{display:block;margin-top:4px;overflow:hidden;color:#888b77;font:8px Arial,sans-serif;letter-spacing:.06em;white-space:nowrap;text-overflow:ellipsis}
+.box-inner{border-radius:2px}
+.box-door{overflow:hidden;border-radius:2px}
+.box-door .door-rivet{position:absolute;z-index:2;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0b5,#9b702c 55%,#503613);box-shadow:0 1px 2px #352208}
+.box-door .door-rivet.r1{left:5px;top:5px}.box-door .door-rivet.r2{right:5px;top:5px}.box-door .door-rivet.r3{left:5px;bottom:5px}.box-door .door-rivet.r4{right:5px;bottom:5px}
+.box-door .door-engraving{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);width:48px;height:17px;border:1px solid #f0d58b55;background:linear-gradient(90deg,#64451b66,#dfbd6a44,#64451b66);box-shadow:inset 0 1px 3px #4b310b77}
+.box-door .door-engraving:after{content:"WME";position:absolute;inset:0;display:grid;place-items:center;color:#f6dda0aa;font:7px Arial,sans-serif;letter-spacing:.22em}
+.box-door .door-handle{position:absolute;right:9px;top:48px;width:5px;height:21px;border:1px solid #684715;border-radius:3px;background:linear-gradient(90deg,#674516,#f1d58a 42%,#8a6325 75%,#4c330f);box-shadow:1px 2px 3px #352208}
+.box-door .mail-slot{z-index:3}
+.box-door .mail-slot:after{content:"";position:absolute;left:2px;right:2px;top:1px;height:1px;background:#f5df9b88}
+.box.is-open .box-door{box-shadow:inset 0 1px 5px #fff6,inset 0 -8px 12px #3c270d88,0 5px 12px #0009}
+.box.deposit-flash .mail-slot{box-shadow:inset 0 2px 3px #000,0 0 0 2px #f1cf78,0 0 15px #e9c46d;animation:slot-arrival .6s ease 2}
+@keyframes slot-arrival{50%{filter:brightness(1.7)}}
+.box.deposit-flash .status-mark i{background:#a5c77c;box-shadow:0 0 9px #b9e38c}
+.key-stage{background:radial-gradient(ellipse at 50% 45%,#f2e9d5 0,#d7c7a5 56%,#bda981 100%)}
+.key-stage:after{content:"";position:absolute;left:16px;right:16px;bottom:13px;height:1px;background:linear-gradient(90deg,transparent,#a58b5d77,transparent)}
+.key-ring{box-shadow:inset 0 0 0 2px #f3d57f,0 1px 2px #63420e,0 0 0 2px #d0ad61}
+.key-shaft{box-shadow:inset 0 1px #fff9,0 1px 2px #5c3c0d}
+.key-help{letter-spacing:.05em}
+.envelope-card{position:relative;overflow:hidden;border-left:3px solid #aa8244}
+.envelope-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff4,transparent 38%,#7c5c2810 100%)}
+.envelope-art{background:linear-gradient(145deg,#fffef8,#e6d8b9);box-shadow:inset 0 1px 4px #fff,0 2px 3px #69532b22}
+.envelope-flap{position:absolute;z-index:1;left:50%;top:-31px;width:52px;height:52px;transform:translateX(-50%) rotate(45deg);border:1px solid #c8b58e;background:linear-gradient(135deg,#f8f1e2,#e7d9ba);box-shadow:1px 1px 2px #8f775033}
+.envelope-postmark{position:absolute;right:5px;top:5px;z-index:2;padding:3px 4px;border:1px solid #927d59;color:#9c8357;background:#f8f0dcaa;font:6px/1.2 Arial,sans-serif;letter-spacing:.08em;text-align:center;transform:rotate(7deg)}
+.envelope-card:hover .envelope-seal{transform:translate(-50%,-50%) rotate(-9deg) scale(1.08)}
+.envelope-seal{transition:transform .25s}
+.envelope-subject{font-family:Georgia,"Noto Serif TC","PMingLiU",serif}
+.letter-sheet{overflow:hidden;animation:letter-unfold .48s cubic-bezier(.18,.72,.25,1) both;transform-origin:top center}
+.letter-sheet:after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(#fff9,transparent);pointer-events:none}
+@keyframes letter-unfold{from{opacity:0;transform:perspective(900px) rotateX(-8deg) translateY(12px);filter:blur(2px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0);filter:blur(0)}}
+.letter-postmark{position:absolute;right:34px;top:108px;width:65px;height:65px;border:2px solid #9b7750;border-radius:50%;display:grid;place-items:center;color:#a07a4d;opacity:.72;transform:rotate(12deg);font:8px/1.4 Arial,sans-serif;letter-spacing:.12em;text-align:center}
+.letter-postmark:before{content:"";position:absolute;left:-12px;right:-12px;top:50%;border-top:1px dashed #a07a4d88}
+.letter-subject{font-weight:500}
+.letter-body{background:repeating-linear-gradient(to bottom,transparent 0 31px,#a88f6420 32px);background-position:0 16px}
+.letter-stamp{position:relative;background:linear-gradient(145deg,#f8efda,#e2d1ad);box-shadow:inset 0 0 0 3px #f8f1e0,inset 0 0 0 4px #a68a5c}
+.compose-preview{background:linear-gradient(135deg,#d3c19b,#f3ead7 52%,#d8c8a7)}
+.compose-envelope{box-shadow:0 7px 15px #624c2833,inset 0 1px 3px #fff}
+.compose-caption{font-size:8px}
+@media(max-width:700px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-step{padding:9px 7px}.process-head{font-size:7px}}
+@media(max-width:420px){.process-rail{margin:0 1px 15px;padding:11px 9px}.process-step i{flex-basis:24px;width:24px;height:24px}.process-step b{font-size:10px}.process-step small{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -158,6 +208,15 @@ button{color:inherit}
 <section class="hero">
 <div><div class="kicker">THE IMPERIAL PRIVATE LETTER BOXES</div><h1>十二郵筒</h1><p>每一封信，都有自己的去處。</p></div>
 <div class="hero-seal"><strong>黃名</strong><span>POSTAL AUTHORITY</span></div>
+</section>
+<section class="process-rail" aria-label="郵政四階段">
+<div class="process-head"><span>THE FOUR STAGES OF IMPERIAL POST</span><span>FROM DELIVERY TO CORRESPONDENCE</span></div>
+<div class="process-grid">
+<div class="process-step"><i>01</i><div><b>黃銅郵筒</b><small>十二格獨立金屬櫃體</small></div></div>
+<div class="process-step"><i>02</i><div><b>封裝信件</b><small>紙張、封蠟與郵戳</small></div></div>
+<div class="process-step"><i>03</i><div><b>鑰匙開鎖</b><small>插入鎖孔、轉動鎖芯</small></div></div>
+<div class="process-step"><i>04</i><div><b>拆閱信箋</b><small>正式信頭與私人內容</small></div></div>
+</div>
 </section>
 <section class="cabinet" aria-label="十二個私人郵筒">
 <div class="cabinet-inner">
@@ -190,7 +249,7 @@ function closeButton(){return '<button class="close" id="dialogClose" type="butt
 function bindClose(){var b=document.getElementById("dialogClose");if(b)b.onclick=closeDialog}
 for(var i=1;i<=12;i++){
  var b=document.createElement("button");b.type="button";b.className="box";b.dataset.box=String(i);b.setAttribute("aria-label","開啟第 "+i+" 號私人郵筒");
- b.innerHTML='<div class="box-inner"><div class="box-topline"><span>WME / PRIVATE BOX</span><span>NO. '+String(i).padStart(2,"0")+'</span></div><div class="box-door"><div class="mail-slot"></div><div class="slot-lip"></div><div class="keyhole"></div><div class="hinge"></div></div><div class="nameplate"><span>第</span><b>'+i+'</b><span>號郵筒</span></div><div class="box-foot"><span>PERSONAL MAIL</span><span class="status-mark"><i></i> LOCKED</span></div></div>';
+ b.innerHTML='<div class="box-inner"><div class="box-topline"><span>WME / PRIVATE BOX</span><span>NO. '+String(i).padStart(2,"0")+'</span></div><div class="box-door"><div class="door-rivet r1"></div><div class="door-rivet r2"></div><div class="door-rivet r3"></div><div class="door-rivet r4"></div><div class="mail-slot"></div><div class="slot-lip"></div><div class="door-handle"></div><div class="door-engraving"></div><div class="keyhole"></div><div class="hinge"></div></div><div class="nameplate"><span>第</span><b>'+i+'</b><span>號郵筒</span></div><div class="box-foot"><span>PERSONAL MAIL</span><span class="status-mark"><i></i> LOCKED</span></div></div>';
  b.addEventListener("click",(function(n){return function(){openBox(n)}})(i));grid.appendChild(b);
 }
 function setBoxOpen(id,value){var el=document.querySelector('.box[data-box="'+id+'"]');if(el)el.classList.toggle("is-open",!!value)}
@@ -239,7 +298,7 @@ async function inbox(){
    var list=document.getElementById("envelopeList");
    d.messages.forEach(function(m){
     var card=document.createElement("button");card.type="button";card.className="envelope-card";
-    var art=document.createElement("div");art.className="envelope-art";var seal=document.createElement("div");seal.className="envelope-seal";seal.textContent="郵";art.appendChild(seal);
+    var art=document.createElement("div");art.className="envelope-art";var flap=document.createElement("i");flap.className="envelope-flap";var seal=document.createElement("div");seal.className="envelope-seal";seal.textContent="郵";var postmark=document.createElement("span");postmark.className="envelope-postmark";postmark.textContent="WME · POST";art.append(flap,seal,postmark);
     var info=document.createElement("div");info.className="envelope-info";
     var subject=document.createElement("div");subject.className="envelope-subject";subject.textContent=m.subject||"（無主旨）";
     var meta=document.createElement("div");meta.className="envelope-meta";meta.textContent="寄件人："+(m.sender_name||"未署名")+(m.sender_email?" · "+m.sender_email:"");
@@ -252,7 +311,7 @@ async function inbox(){
  }catch(err){showDialog('<div class="dialog-top"><div><div class="dialog-kicker">POST OFFICE NOTICE</div><h2>郵筒暫時無法開啟</h2></div>'+closeButton()+'</div><p class="message error">'+escapeHtml(err.message)+'</p>');bindClose()}
 }
 function readLetter(m){
- showDialog('<div class="dialog-top"><div><div class="dialog-kicker">PRIVATE CORRESPONDENCE · SEALED LETTER</div><h2>信件閱覽</h2></div>'+closeButton()+'</div><article class="letter-sheet"><div class="letter-watermark">郵</div><header class="letter-head"><small>WONGMING EMPIRE · POSTAL SERVICE</small><h3>黃名帝國郵政總局</h3></header><div class="letter-fields"><div>寄件人：<b>'+escapeHtml(m.sender_name||"未署名")+'</b></div><div>收件人：<b>第 '+active+' 號郵筒</b></div><div>寄件地址：<b>'+escapeHtml(m.sender_email||"未提供")+'</b></div><div>收信日期：<b>'+escapeHtml(fmtDate(m.created_at))+'</b></div></div><div class="letter-subject">主旨：'+escapeHtml(m.subject||"（無主旨）")+'</div><div class="letter-body">'+escapeHtml(m.body||"")+'</div><footer class="letter-footer"><span>此信由黃名帝國郵政私人郵筒送達</span><span class="letter-stamp">郵</span></footer></article><div class="actions"><button class="action secondary" id="backInbox" type="button">← 返回收件匣</button></div>');
+ showDialog('<div class="dialog-top"><div><div class="dialog-kicker">PRIVATE CORRESPONDENCE · SEALED LETTER</div><h2>信件閱覽</h2></div>'+closeButton()+'</div><article class="letter-sheet"><div class="letter-watermark">郵</div><div class="letter-postmark">WONGMING<br>POST<br>1995</div><header class="letter-head"><small>WONGMING EMPIRE · POSTAL SERVICE</small><h3>黃名帝國郵政總局</h3></header><div class="letter-fields"><div>寄件人：<b>'+escapeHtml(m.sender_name||"未署名")+'</b></div><div>收件人：<b>第 '+active+' 號郵筒</b></div><div>寄件地址：<b>'+escapeHtml(m.sender_email||"未提供")+'</b></div><div>收信日期：<b>'+escapeHtml(fmtDate(m.created_at))+'</b></div></div><div class="letter-subject">主旨：'+escapeHtml(m.subject||"（無主旨）")+'</div><div class="letter-body">'+escapeHtml(m.body||"")+'</div><footer class="letter-footer"><span>此信由黃名帝國郵政私人郵筒送達</span><span class="letter-stamp">郵</span></footer></article><div class="actions"><button class="action secondary" id="backInbox" type="button">← 返回收件匣</button></div>');
  bindClose();document.getElementById("backInbox").onclick=inbox;
 }
 function openCompose(){
@@ -278,7 +337,7 @@ function flyEnvelope(fromRect,id){
  fly.style.left=startX+"px";fly.style.top=startY+"px";document.body.appendChild(fly);
  var dx=to.left+to.width/2-(startX+52),dy=to.top+to.height/2-(startY+33);
  requestAnimationFrame(function(){requestAnimationFrame(function(){fly.style.transform="translate("+dx+"px,"+dy+"px) rotate(9deg) scale(.24)";fly.style.opacity=".15"})});
- setTimeout(function(){fly.remove();var box=document.querySelector('.box[data-box="'+id+'"]');if(box){box.classList.add("is-open");setTimeout(function(){box.classList.remove("is-open")},1200)}},950);
+ setTimeout(function(){fly.remove();var box=document.querySelector('.box[data-box="'+id+'"]');if(box){box.classList.add("deposit-flash","is-open");setTimeout(function(){box.classList.remove("is-open");box.classList.remove("deposit-flash")},1400)}},950);
 }
 document.getElementById("writeTrigger").addEventListener("click",openCompose);
 })();
