@@ -197,6 +197,14 @@ button{color:inherit}
 @media(max-width:700px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-step{padding:9px 7px}.process-head{font-size:7px}}
 @media(max-width:420px){.process-rail{margin:0 1px 15px;padding:11px 9px}.process-step i{flex-basis:24px;width:24px;height:24px}.process-step b{font-size:10px}.process-step small{font-size:7px}}
 
+
+/* 3D brass mailbox showcase */
+.model-stage{position:relative;height:clamp(260px,38vw,440px);margin:0 0 22px;border:1px solid rgba(210,174,99,.55);background:radial-gradient(ellipse at 50% 38%,#596047 0,#242c23 52%,#111712 100%);box-shadow:0 20px 48px #0008,inset 0 0 35px #0009;overflow:hidden}
+.model-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.model-caption{position:absolute;left:18px;bottom:14px;color:#d5bf8b;font:9px Arial,sans-serif;letter-spacing:.2em;text-shadow:0 2px 5px #000}
+.model-hint{position:absolute;right:18px;bottom:14px;color:#a7a083;font:9px Arial,sans-serif;letter-spacing:.12em}
+.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#d6bd7e;font:11px Arial,sans-serif;letter-spacing:.2em;pointer-events:none}
+@media(max-width:620px){.model-stage{height:270px}.model-hint{display:none}}
 </style>
 </head>
 <body>
@@ -218,6 +226,7 @@ button{color:inherit}
 <div class="process-step"><i>04</i><div><b>拆閱信箋</b><small>正式信頭與私人內容</small></div></div>
 </div>
 </section>
+<section class="model-stage" id="modelStage" aria-label="黃銅郵筒三維模型"><div class="model-loading" id="modelLoading">正在載入黃銅郵筒模型……</div><div class="model-caption">WONGMING IMPERIAL MAILBOX · 3D MODEL</div><div class="model-hint">拖曳旋轉　·　滾輪縮放</div></section>
 <section class="cabinet" aria-label="十二個私人郵筒">
 <div class="cabinet-inner">
 <div class="cabinet-heading"><h2>私人郵筒・PRIVATE LETTER BOXES</h2><small>請選擇郵筒，使用專屬鑰匙開啟</small></div>
@@ -341,6 +350,31 @@ function flyEnvelope(fromRect,id){
 }
 document.getElementById("writeTrigger").addEventListener("click",openCompose);
 })();
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+const host=document.getElementById("modelStage"),loading=document.getElementById("modelLoading");
+if(host){
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.01,1000);camera.position.set(5,3.5,7);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffe8bd,0x303b2d,2.1));
+ const key=new THREE.DirectionalLight(0xffd88a,3.2);key.position.set(5,8,6);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xc4d6ff,1.4);fill.position.set(-6,3,-4);scene.add(fill);
+ let model,drag=false,px=0,py=0,rx=0,ry=0,zoom=1;
+ new GLTFLoader().load("https://raw.githubusercontent.com/annynn1990/WME-mail/main/mailbox.glb.glb",g=>{
+  model=g.scene;scene.add(model);const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+  model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(4.1/max);camera.position.set(5,3.5,7);camera.lookAt(0,0,0);loading.remove();
+ },e=>{if(e.total)loading.textContent="載入模型 "+Math.round(e.loaded/e.total*100)+"%"},e=>{loading.textContent="模型載入失敗，請確認網絡連線";console.error(e)});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
+ renderer.domElement.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+ renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.006;rx=Math.max(-.7,Math.min(.7,rx));px=e.clientX;py=e.clientY});
+ renderer.domElement.addEventListener("pointerup",()=>drag=false);renderer.domElement.addEventListener("pointercancel",()=>drag=false);
+ renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.7,zoom+e.deltaY*.001));},{passive:false});
+ function frame(){requestAnimationFrame(frame);if(model){if(!drag)ry+=.0022;model.rotation.set(rx,ry,0);camera.position.set(5/zoom,3.5/zoom,7/zoom);camera.lookAt(0,0,0)}renderer.render(scene,camera)}frame();
+}
 </script>
 </body>
 </html>`;
