@@ -1,4 +1,4 @@
-export const PAGE = String.raw\`<!doctype html>
+export const PAGE = String.raw`<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -284,4 +284,4 @@ document.getElementById("writeTrigger").addEventListener("click",openCompose);
 })();
 </script>
 </body>
-</html>\`;
+</html>`;
