@@ -94,12 +94,12 @@ button{color:inherit}
 .key-stage:before{content:"";position:absolute;inset:8px;border:1px solid #fff7}
 .lock-face{position:absolute;left:calc(50% + 28px);width:57px;height:57px;border:5px solid #8b682c;border-radius:50%;background:radial-gradient(circle at 33% 27%,#f7e7b0 0,#b28a3e 47%,#62471d 76%);box-shadow:inset 0 3px 7px #644716,0 2px 4px #fff9,0 0 0 3px #d3bd91}
 .lock-face:after{content:"";position:absolute;left:22px;top:13px;width:7px;height:26px;border-radius:5px;background:linear-gradient(90deg,#30210d,#090906,#5c441b)}
-.key{position:absolute;left:calc(50% - 151px);top:53px;width:148px;height:29px;z-index:2;transform:translateX(var(--insert,0px)) rotate(var(--turn,0deg));transform-origin:100% 50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 3px 2px #61420f66)}
+.key{position:absolute;left:calc(50% - 151px);top:53px;width:148px;height:29px;z-index:2;transform:translateX(var(--insert,0px)) perspective(420px) rotateX(var(--turn,0deg));transform-origin:50% 50%;transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 3px 2px #61420f66)}
 .key:active{cursor:grabbing}
 .key-ring{position:absolute;left:0;top:0;width:29px;height:29px;border:6px solid #a77824;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #f3d57f,0 1px 2px #63420e}
 .key-shaft{position:absolute;left:26px;top:11px;width:119px;height:8px;border:1px solid #8b6017;background:linear-gradient(#f9e7a3,#b17c20 48%,#e8c45e);box-shadow:0 1px 2px #5c3c0d}
 .key-shaft:after{content:"";position:absolute;right:13px;top:6px;width:8px;height:10px;background:#b48225;border-right:1px solid #754e13;border-bottom:1px solid #754e13}
-.key.auto-turn{transition:transform .72s cubic-bezier(.18,.72,.24,1),filter .25s}
+.key.auto-turn{transition:transform .82s cubic-bezier(.18,.72,.24,1),filter .25s}
 .key-stage.turning .lock-face{filter:brightness(1.15)}
 .key-stage.unlocked .lock-face{box-shadow:inset 0 2px 5px #49340e,0 0 0 4px #d3ad52,0 0 16px #d2a743}
 .key-help{text-align:center;color:#816e4d;font-size:11px;line-height:1.8}
@@ -198,14 +198,6 @@ button{color:inherit}
 @media(max-width:420px){.process-rail{margin:0 1px 15px;padding:11px 9px}.process-step i{flex-basis:24px;width:24px;height:24px}.process-step b{font-size:10px}.process-step small{font-size:7px}}
 
 
-/* 3D brass mailbox showcase */
-.model-stage{position:relative;height:clamp(260px,38vw,440px);margin:0 0 22px;border:1px solid rgba(210,174,99,.55);background:radial-gradient(ellipse at 50% 38%,#596047 0,#242c23 52%,#111712 100%);box-shadow:0 20px 48px #0008,inset 0 0 35px #0009;overflow:hidden}
-.model-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
-.model-caption{position:absolute;left:18px;bottom:14px;color:#d5bf8b;font:9px Arial,sans-serif;letter-spacing:.2em;text-shadow:0 2px 5px #000}
-.model-hint{position:absolute;right:18px;bottom:14px;color:#a7a083;font:9px Arial,sans-serif;letter-spacing:.12em}
-.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#d6bd7e;font:11px Arial,sans-serif;letter-spacing:.2em;pointer-events:none}
-@media(max-width:620px){.model-stage{height:270px}.model-hint{display:none}}
-
 /* Windows 95 / pixel-retro desktop theme */
 :root{color-scheme:light;--ink:#111;--muted:#555;--gold:#000080;--gold-hi:#fff;--gold-deep:#404040;--wood:#c0c0c0;--paper:#fff;--paper-ink:#111;--line:#808080}
 html,body{background:#008080;color:#111;font-family:Tahoma,"Microsoft JhengHei",Arial,sans-serif;font-size:13px}
@@ -236,12 +228,6 @@ body:after{opacity:.13;background-image:linear-gradient(90deg,transparent 0 15px
 .process-step i{flex-basis:25px;width:25px;height:25px;border:1px solid #404040;border-radius:0;background:#000080;color:#fff;font:bold 10px Tahoma,Arial,sans-serif;box-shadow:none}
 .process-step b{color:#111;font-size:11px;font-weight:700;letter-spacing:0}
 .process-step small{color:#444;font:9px Tahoma,Arial,sans-serif;letter-spacing:0}
-.model-stage{height:clamp(250px,34vw,390px);margin:0 0 17px;border:2px solid;border-color:#404040 #fff #fff #404040;background:#102c35;box-shadow:inset 1px 1px 0 #000}
-.model-stage canvas{image-rendering:pixelated}
-.model-caption,.model-hint{padding:4px 6px;background:#c0c0c0;color:#111;text-shadow:none;font:9px Tahoma,Arial,sans-serif;letter-spacing:.04em}
-.model-caption{left:8px;bottom:8px}
-.model-hint{right:8px;bottom:8px}
-.model-loading{color:#fff;font:11px Tahoma,Arial,sans-serif;letter-spacing:.06em}
 .cabinet{padding:13px 13px 12px;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;box-shadow:none}
 .cabinet:before,.cabinet:after{display:none}
 .cabinet-inner{padding:12px 11px 10px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#c0c0c0;box-shadow:none}
@@ -369,6 +355,10 @@ body:after{opacity:.13;background-image:linear-gradient(90deg,transparent 0 15px
 @media(max-width:380px){.brand-name{font-size:11px}.brand-mark{width:25px;height:25px}.masthead-right{display:none}.box-inner{min-height:142px}.box-door{height:61px}.box-topline{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Horizontal key insertion + axial twist */
+.key{transform:translateX(var(--insert,0px)) perspective(420px) rotateX(var(--turn,0deg));transform-origin:50% 50%;transform-style:preserve-3d}
+.key.auto-turn{transition:transform .82s cubic-bezier(.18,.72,.24,1),filter .25s;filter:brightness(1.2)}
 </style>
 </head>
 <body>
@@ -390,7 +380,6 @@ body:after{opacity:.13;background-image:linear-gradient(90deg,transparent 0 15px
 <div class="process-step"><i>04</i><div><b>拆閱信箋</b><small>正式信頭與私人內容</small></div></div>
 </div>
 </section>
-<section class="model-stage" id="modelStage" aria-label="黃銅郵筒三維模型"><div class="model-loading" id="modelLoading">正在載入黃銅郵筒模型……</div><div class="model-caption">WONGMING IMPERIAL MAILBOX · 3D MODEL</div><div class="model-hint">拖曳旋轉　·　滾輪縮放</div></section>
 <section class="cabinet" aria-label="十二個私人郵筒">
 <div class="cabinet-inner">
 <div class="cabinet-heading"><h2>私人郵筒・PRIVATE LETTER BOXES</h2><small>請選擇郵筒，使用專屬鑰匙開啟</small></div>
@@ -428,7 +417,7 @@ for(var i=1;i<=12;i++){
 function setBoxOpen(id,value){var el=document.querySelector('.box[data-box="'+id+'"]');if(el)el.classList.toggle("is-open",!!value)}
 function openBox(id){
  active=id;setBoxOpen(id,false);
- showDialog('<div class="dialog-top"><div><div class="dialog-kicker">PRIVATE MAILBOX · '+String(id).padStart(2,"0")+'</div><h2>第 '+id+' 號郵筒</h2></div>'+closeButton()+'</div><p class="dialog-sub">請輸入這只郵筒的專屬密碼，再將黃銅鑰匙推入鎖孔。鑰匙轉動後，郵筒便會開啟。</p><form id="loginForm"><div class="field"><label for="mailboxPassword">郵筒鑰匙密碼</label><input id="mailboxPassword" name="password" type="password" maxlength="128" autocomplete="current-password" required autofocus placeholder="輸入郵筒密碼"></div><div class="key-stage" id="keyStage"><div class="lock-face"></div><div class="key" id="physicalKey" role="button" tabindex="0" aria-label="將黃銅鑰匙推入鎖孔"><div class="key-ring"></div><div class="key-shaft"></div></div></div><p class="key-help" id="keyHelp">按住黃銅鑰匙向右推到底；插入後，鑰匙會自動旋轉。</p><button class="hp" type="submit" tabindex="-1">開啟郵筒</button><div class="message" id="authMsg" aria-live="polite"></div></form>');
+ showDialog('<div class="dialog-top"><div><div class="dialog-kicker">PRIVATE MAILBOX · '+String(id).padStart(2,"0")+'</div><h2>第 '+id+' 號郵筒</h2></div>'+closeButton()+'</div><p class="dialog-sub">請輸入這只郵筒的專屬密碼，再將黃銅鑰匙水平推入鎖孔並轉動。鑰匙轉動後，郵筒便會開啟。</p><form id="loginForm"><div class="field"><label for="mailboxPassword">郵筒鑰匙密碼</label><input id="mailboxPassword" name="password" type="password" maxlength="128" autocomplete="current-password" required autofocus placeholder="輸入郵筒密碼"></div><div class="key-stage" id="keyStage"><div class="lock-face"></div><div class="key" id="physicalKey" role="button" tabindex="0" aria-label="將黃銅鑰匙推入鎖孔"><div class="key-ring"></div><div class="key-shaft"></div></div></div><p class="key-help" id="keyHelp">按住黃銅鑰匙向右推入鎖孔；插到底後，鑰匙會沿著自身軸心水平轉動。</p><button class="hp" type="submit" tabindex="-1">開啟郵筒</button><div class="message" id="authMsg" aria-live="polite"></div></form>');
  bindClose();
  var key=document.getElementById("physicalKey"),stage=document.getElementById("keyStage"),form=document.getElementById("loginForm"),input=document.getElementById("mailboxPassword"),help=document.getElementById("keyHelp");
  var inserted=false,pointerId=null,startX=0,busy=false,insertDistance=80,autoTimer=null,authTimer=null;
@@ -443,7 +432,7 @@ function openBox(id){
   catch(err){resetKey();say(err.message,"error")}
   finally{busy=false;key.style.pointerEvents="auto"}
  }
- function insertComplete(){if(inserted||busy)return;inserted=true;key.style.setProperty("--insert",insertDistance+"px");stage.classList.add("inserted","turning");key.classList.add("auto-turn");help.textContent="鑰匙已插到底，鎖芯正在旋轉……";say("黃銅鑰匙已插入，正在開鎖。");autoTimer=setTimeout(function(){key.style.setProperty("--turn","84deg");authTimer=setTimeout(authenticate,760)},100)}
+ function insertComplete(){if(inserted||busy)return;inserted=true;key.style.setProperty("--insert",insertDistance+"px");stage.classList.add("inserted","turning");key.classList.add("auto-turn");help.textContent="鑰匙已插到底，正沿著軸心轉動鎖芯……";say("黃銅鑰匙已插入，正在開鎖。");autoTimer=setTimeout(function(){key.style.setProperty("--turn","360deg");authTimer=setTimeout(authenticate,760)},100)}
  key.addEventListener("pointerdown",function(e){if(busy||inserted)return;e.preventDefault();pointerId=e.pointerId;key.setPointerCapture(pointerId);startX=e.clientX;say("將鑰匙向右推入鎖孔。")});
  key.addEventListener("pointermove",function(e){if(pointerId!==e.pointerId||busy||inserted)return;var dx=Math.max(0,Math.min(insertDistance,e.clientX-startX));key.style.setProperty("--insert",dx+"px");if(dx>=insertDistance-2)insertComplete()});
  function endPointer(e){if(pointerId!==e.pointerId)return;pointerId=null;if(!inserted){resetKey();say("鑰匙尚未插到底，請再向右推到底。","error")}}
@@ -516,30 +505,6 @@ document.getElementById("writeTrigger").addEventListener("click",openCompose);
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
-const host=document.getElementById("modelStage"),loading=document.getElementById("modelLoading");
-if(host){
- const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.01,1000);camera.position.set(5,3.5,7);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xffe8bd,0x303b2d,2.1));
- const key=new THREE.DirectionalLight(0xffd88a,3.2);key.position.set(5,8,6);scene.add(key);
- const fill=new THREE.DirectionalLight(0xc4d6ff,1.4);fill.position.set(-6,3,-4);scene.add(fill);
- let model,drag=false,px=0,py=0,rx=0,ry=0,zoom=1;
- new GLTFLoader().load("https://raw.githubusercontent.com/annynn1990/WME-mail/main/mailbox.glb.glb",g=>{
-  model=g.scene;scene.add(model);const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(4.1/max);camera.position.set(5,3.5,7);camera.lookAt(0,0,0);loading.remove();
- },e=>{if(e.total)loading.textContent="載入模型 "+Math.round(e.loaded/e.total*100)+"%"},e=>{loading.textContent="模型載入失敗，請確認網絡連線";console.error(e)});
- function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- new ResizeObserver(resize).observe(host);resize();
- renderer.domElement.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
- renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.006;rx=Math.max(-.7,Math.min(.7,rx));px=e.clientX;py=e.clientY});
- renderer.domElement.addEventListener("pointerup",()=>drag=false);renderer.domElement.addEventListener("pointercancel",()=>drag=false);
- renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.7,zoom+e.deltaY*.001));},{passive:false});
- function frame(){requestAnimationFrame(frame);if(model){if(!drag)ry+=.0022;model.rotation.set(rx,ry,0);camera.position.set(5/zoom,3.5/zoom,7/zoom);camera.lookAt(0,0,0)}renderer.render(scene,camera)}frame();
-}
-</script>
+
 </body>
 </html>`;
