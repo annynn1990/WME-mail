@@ -3,7 +3,7 @@ export const PAGE = String.raw`<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b211d">
+<meta name="theme-color" content="#008080">
 <title>黃名帝國郵政總局・十二郵筒</title>
 <style>
 :root{color-scheme:dark;--ink:#e9dfc5;--muted:#a99d80;--gold:#d2ae63;--gold-hi:#f4df9c;--gold-deep:#79521c;--wood:#281c13;--paper:#eee4cc;--paper-ink:#403421;--line:rgba(213,180,111,.35)}
@@ -205,6 +205,170 @@ button{color:inherit}
 .model-hint{position:absolute;right:18px;bottom:14px;color:#a7a083;font:9px Arial,sans-serif;letter-spacing:.12em}
 .model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#d6bd7e;font:11px Arial,sans-serif;letter-spacing:.2em;pointer-events:none}
 @media(max-width:620px){.model-stage{height:270px}.model-hint{display:none}}
+
+/* Windows 95 / pixel-retro desktop theme */
+:root{color-scheme:light;--ink:#111;--muted:#555;--gold:#000080;--gold-hi:#fff;--gold-deep:#404040;--wood:#c0c0c0;--paper:#fff;--paper-ink:#111;--line:#808080}
+html,body{background:#008080;color:#111;font-family:Tahoma,"Microsoft JhengHei",Arial,sans-serif;font-size:13px}
+body{padding:26px 18px 42px;isolation:isolate}
+body:before{background:#008080}
+body:after{opacity:.13;background-image:linear-gradient(90deg,transparent 0 15px,#004f4f 15px 16px),linear-gradient(0deg,transparent 0 15px,#004f4f 15px 16px);background-size:16px 16px;mix-blend-mode:normal}
+.shell{width:min(1160px,100%);padding:0 16px 12px;background:#c0c0c0;color:#111;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 0 #000}
+.masthead{margin:0 -16px;padding:7px 9px;background:#000080;border:0;border-bottom:2px solid #00005d;color:#fff;min-height:43px}
+.brand{gap:9px}
+.brand-mark{width:27px;height:27px;border:1px solid #fff;border-radius:0;background:#c0c0c0;color:#000080;box-shadow:inset 1px 1px #fff,inset -1px -1px #404040;font:700 17px/1 Tahoma,sans-serif}
+.brand-name{font:700 13px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:.04em;color:#fff}
+.brand-en{font:9px Tahoma,Arial,sans-serif;letter-spacing:.08em;color:#d8d8ff}
+.masthead-right{gap:13px;color:#fff;font:10px Tahoma,Arial,sans-serif;letter-spacing:.06em}
+.masthead-right:after{content:"_  □  ×";margin-left:5px;padding:2px 5px;border:1px solid #fff;background:#c0c0c0;color:#111;font:700 13px/1 Tahoma,sans-serif;letter-spacing:2px;white-space:nowrap}
+.live-dot{width:7px;height:7px;border-radius:0;background:#00ff00;box-shadow:none}
+.hero{padding:22px 4px 17px;align-items:center}
+.kicker{font:10px Tahoma,Arial,sans-serif;letter-spacing:.12em;color:#404040;margin-bottom:6px}
+.hero h1{font:700 clamp(25px,4vw,34px) Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:.06em;color:#000080;text-shadow:none}
+.hero p{margin:7px 0 0;color:#333;font-size:13px;letter-spacing:0}
+.hero-seal{min-width:124px;padding:9px 13px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;color:#000080;box-shadow:inset 1px 1px #dfdfdf}
+.hero-seal strong{font:bold 18px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:.08em}
+.hero-seal span{font:8px Tahoma,Arial,sans-serif;letter-spacing:.08em;color:#333}
+.process-rail{margin:0 2px 17px;padding:11px 12px 12px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#c0c0c0;box-shadow:none}
+.process-rail:before{display:none}
+.process-head{margin-bottom:9px;color:#000080;font:700 8px Tahoma,Arial,sans-serif;letter-spacing:.09em}
+.process-grid{gap:7px}
+.process-step{padding:8px;border:2px solid;border-color:#fff #808080 #808080 #fff;background:#c0c0c0;box-shadow:1px 1px 0 #dfdfdf}
+.process-step i{flex-basis:25px;width:25px;height:25px;border:1px solid #404040;border-radius:0;background:#000080;color:#fff;font:bold 10px Tahoma,Arial,sans-serif;box-shadow:none}
+.process-step b{color:#111;font-size:11px;font-weight:700;letter-spacing:0}
+.process-step small{color:#444;font:9px Tahoma,Arial,sans-serif;letter-spacing:0}
+.model-stage{height:clamp(250px,34vw,390px);margin:0 0 17px;border:2px solid;border-color:#404040 #fff #fff #404040;background:#102c35;box-shadow:inset 1px 1px 0 #000}
+.model-stage canvas{image-rendering:pixelated}
+.model-caption,.model-hint{padding:4px 6px;background:#c0c0c0;color:#111;text-shadow:none;font:9px Tahoma,Arial,sans-serif;letter-spacing:.04em}
+.model-caption{left:8px;bottom:8px}
+.model-hint{right:8px;bottom:8px}
+.model-loading{color:#fff;font:11px Tahoma,Arial,sans-serif;letter-spacing:.06em}
+.cabinet{padding:13px 13px 12px;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;box-shadow:none}
+.cabinet:before,.cabinet:after{display:none}
+.cabinet-inner{padding:12px 11px 10px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#c0c0c0;box-shadow:none}
+.cabinet-heading{padding:0 1px 10px;margin-bottom:11px;border-bottom:1px solid #808080}
+.cabinet-heading h2{color:#000080;font:700 13px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:.04em}
+.cabinet-heading small{color:#444;font:9px Tahoma,Arial,sans-serif;letter-spacing:0}
+.box-grid{gap:10px}
+.box{border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;box-shadow:1px 1px 0 #808080;transition:none}
+.box:hover{transform:none;filter:none;background:#d4d0c8;box-shadow:1px 1px 0 #808080}
+.box:active{border-color:#404040 #fff #fff #404040}
+.box:focus-visible{outline:2px dotted #000080;outline-offset:2px}
+.box-inner{min-height:185px;margin:3px;padding:9px 8px 8px;border:1px solid #808080;border-radius:0;background:#d4d0c8;box-shadow:inset 1px 1px #fff;color:#111}
+.box-inner:before{inset:3px;border:1px dotted #888}
+.box-inner:after{display:none}
+.box-topline{color:#333;font:8px Tahoma,Arial,sans-serif;letter-spacing:.04em}
+.box-door{height:88px;margin:10px 3px 8px;border:2px solid;border-color:#404040 #fff #fff #404040;border-radius:0;background:#808080;box-shadow:inset 1px 1px #555,1px 1px #fff;transition:transform .7s steps(5,end),filter .3s}
+.box-door:before{background:#c0c0c0;box-shadow:none}
+.box-door:after{inset:5px;border:1px solid #bdbdbd;box-shadow:none}
+.mail-slot{top:28px;height:9px;border:2px solid;border-color:#404040 #fff #fff #404040;border-radius:0;background:#111;box-shadow:none}
+.slot-lip{display:none}
+.keyhole{width:12px;height:12px;border:2px solid #303030;border-radius:0;background:#222;box-shadow:none}
+.keyhole:after{left:3px;top:4px;width:2px;height:5px;border-radius:0;background:#c0c0c0}
+.hinge{width:4px;height:15px;background:#c0c0c0;box-shadow:0 35px 0 #c0c0c0}
+.nameplate{min-height:24px;padding:4px 6px;border:2px solid;border-color:#fff #808080 #808080 #fff;background:#c0c0c0;box-shadow:none;font:bold 12px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0;color:#000080}
+.nameplate b{font-size:14px;font-weight:700}
+.box-foot{margin-top:7px;padding-top:6px;border-top:1px solid #999;color:#333;font:8px Tahoma,Arial,sans-serif;letter-spacing:.03em}
+.status-mark{gap:4px}
+.status-mark i{width:7px;height:7px;border-radius:0;background:#808080;box-shadow:1px 1px 0 #fff}
+.box.is-open .status-mark i{background:#00a000;box-shadow:1px 1px 0 #fff}
+.box.is-open .box-door{filter:none;box-shadow:inset 1px 1px #555,1px 1px #fff}
+.box.deposit-flash .mail-slot{box-shadow:0 0 0 2px #ffff00;animation:slot-arrival .25s steps(2,end) 4}
+@keyframes slot-arrival{50%{background:#ffff00}}
+.box.deposit-flash .status-mark i{background:#00a000;box-shadow:1px 1px 0 #fff}
+.box-door .door-rivet{width:5px;height:5px;border-radius:0;background:#c0c0c0;box-shadow:1px 1px #404040}
+.box-door .door-engraving{border:1px solid #444;background:#707070;box-shadow:none}
+.box-door .door-engraving:after{color:#fff;font:bold 7px Tahoma,Arial,sans-serif}
+.box-door .door-handle{border:1px solid #404040;border-radius:0;background:#c0c0c0;box-shadow:1px 1px #fff}
+.box-door .mail-slot:after{display:none}
+.cabinet-bottom{padding:11px 1px 0;margin-top:12px;border-top:1px solid #808080}
+.bottom-note{color:#333;font:9px/1.6 Tahoma,Arial,sans-serif;letter-spacing:.04em}
+.deposit-btn{padding:9px 14px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;box-shadow:1px 1px 0 #808080;color:#111;font:bold 12px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0}
+.deposit-btn:hover{filter:none;transform:none;background:#d4d0c8}
+.deposit-btn:active{border-color:#404040 #fff #fff #404040;box-shadow:none}
+.deposit-icon{font-size:16px}
+.footer{padding:13px 4px;color:#333;font:9px Tahoma,Arial,sans-serif;letter-spacing:.06em}
+.overlay{background:rgba(0,0,0,.52);backdrop-filter:none}
+.overlay.show{animation:none}
+.dialog{width:min(720px,100%);padding:10px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 0 #000;color:#111}
+.dialog:before{inset:3px;border:1px solid #808080}
+.dialog-top{align-items:center;margin:0 0 12px;padding:6px 7px;background:#000080;border:0;color:#fff}
+.dialog-kicker{color:#d8d8ff;font:9px Tahoma,Arial,sans-serif;letter-spacing:.06em}
+.dialog h2{margin:3px 0 0;color:#fff;font:bold 17px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0}
+.close{flex:0 0 26px;width:26px;height:24px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;color:#111;font:bold 17px/1 Tahoma,sans-serif}
+.close:hover{background:#d4d0c8}
+.dialog-sub{margin:9px 2px 14px;color:#222;font-size:12px;line-height:1.7}
+.field{margin:11px 0}
+.field label{color:#222;font-size:11px;font-weight:700;letter-spacing:0}
+.field input,.field textarea,.field select{padding:9px 10px;border:2px solid;border-color:#404040 #fff #fff #404040;border-radius:0;background:#fff;color:#111;box-shadow:none;font:13px Tahoma,"Microsoft JhengHei",sans-serif}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#000080;box-shadow:0 0 0 1px #000080}
+.field textarea{line-height:1.7}
+.action{min-height:36px;padding:8px 13px;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;color:#111;box-shadow:1px 1px 0 #808080;font:bold 12px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0}
+.action:hover{filter:none;background:#d4d0c8}
+.action:active{border-color:#404040 #fff #fff #404040;box-shadow:none}
+.action:disabled{opacity:.6;cursor:wait}
+.action.secondary{background:#c0c0c0;color:#111;border-color:#fff #404040 #404040 #fff}
+.message{color:#333;font-size:12px}
+.message.error{color:#b00000}.message.success{color:#006000}
+.key-stage{height:124px;margin:17px 0 8px;border:2px solid;border-color:#404040 #fff #fff #404040;background:#808080;box-shadow:none}
+.key-stage:before{inset:6px;border:1px dotted #ddd}
+.key-stage:after{display:none}
+.lock-face{width:52px;height:52px;border:4px solid #404040;border-radius:0;background:#c0c0c0;box-shadow:inset 1px 1px #fff,1px 1px #222}
+.lock-face:after{left:20px;top:12px;width:6px;height:24px;border-radius:0;background:#222}
+.key{filter:none}
+.key-ring{border-radius:0;border-color:#e8cf62;box-shadow:inset 0 0 0 2px #9c7d28,1px 1px 0 #404040}
+.key-shaft{border:1px solid #7d641e;background:#e8cf62;box-shadow:inset 1px 1px #fff}
+.key-shaft:after{background:#c0a13a;border-color:#7d641e}
+.key-help{color:#222;font-size:11px;letter-spacing:0}
+.envelope-list{gap:9px;margin-top:13px}
+.envelope-card{grid-template-columns:88px minmax(0,1fr) 62px;gap:12px;padding:9px;border:2px solid;border-color:#fff #808080 #808080 #fff;border-left:2px solid #808080;border-radius:0;background:#c0c0c0;box-shadow:1px 1px 0 #fff;color:#111;transition:none}
+.envelope-card:hover{transform:none;box-shadow:1px 1px 0 #fff;background:#d4d0c8}
+.envelope-card:active{border-color:#404040 #fff #fff #404040}
+.envelope-card:after{display:none}
+.envelope-art{height:59px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff;box-shadow:none}
+.envelope-art:before,.envelope-art:after{border-color:#aaa}
+.envelope-seal{width:22px;height:22px;border:1px solid #800000;border-radius:0;background:#800000;box-shadow:none;color:#fff}
+.envelope-seal{transition:none}
+.envelope-card:hover .envelope-seal{transform:translate(-50%,-50%)}
+.envelope-flap{border:1px solid #aaa;background:#eee;box-shadow:none}
+.envelope-postmark{border:1px solid #666;color:#444;background:#fff;font:6px Tahoma,Arial,sans-serif}
+.envelope-subject{color:#000080;font:bold 13px Tahoma,"Microsoft JhengHei",sans-serif}
+.envelope-meta{color:#333;font:10px/1.6 Tahoma,"Microsoft JhengHei",sans-serif}
+.envelope-date{color:#333;font:9px Tahoma,Arial,sans-serif}
+.empty-state{padding:28px 18px;border:2px dashed #808080;background:#d4d0c8;color:#222}
+.empty-seal{width:42px;height:42px;border:2px solid #808080;border-radius:0;color:#000080;font:bold 19px Tahoma,sans-serif}
+.empty-state strong{font:bold 14px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0}
+.empty-state p{color:#444}
+.letter-sheet{padding:27px 30px;min-height:350px;border:1px solid #808080;background:#fff;box-shadow:2px 2px 0 #808080;color:#111}
+.letter-sheet:before{inset:8px;border:1px dotted #aaa}
+.letter-sheet:after{display:none}
+.letter-watermark{border:2px solid #000080;border-radius:0;color:#000080}
+.letter-head{border-bottom:1px solid #808080}
+.letter-head small{color:#555;font:9px Tahoma,Arial,sans-serif;letter-spacing:.08em}
+.letter-head h3{color:#000080;font:bold 16px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0}
+.letter-fields{color:#444;font:10px Tahoma,"Microsoft JhengHei",sans-serif}
+.letter-fields b{color:#111}
+.letter-postmark{border:2px solid #800000;border-radius:0;color:#800000;font:8px/1.4 Tahoma,Arial,sans-serif}
+.letter-postmark:before{border-color:#800000}
+.letter-subject{border-color:#aaa;color:#000080;font-weight:700}
+.letter-body{color:#222;line-height:2;background:repeating-linear-gradient(to bottom,transparent 0 29px,#b8c9e0 30px)}
+.letter-footer{border-color:#aaa;color:#444}
+.letter-stamp{border:1px dashed #800000;background:#fff;color:#800000;box-shadow:none}
+.compose-preview{padding:12px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#d4d0c8;box-shadow:none}
+.compose-envelope{border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff;box-shadow:none}
+.compose-envelope:before,.compose-envelope:after{border-color:#aaa}
+.compose-flap{border-color:#aaa;background:#eee}
+.compose-wax{border:2px solid #800000;border-radius:0;background:#800000;color:#fff}
+.compose-caption{color:#333;font:8px Tahoma,Arial,sans-serif;letter-spacing:.08em}
+.fly-envelope{border:2px solid #808080;border-radius:0;background:#fff;box-shadow:2px 2px 0 #000;transition:transform .9s steps(8,end),opacity .9s}
+.fly-envelope:before,.fly-envelope:after{border-color:#aaa}
+.fly-envelope i{border:1px solid #800000;border-radius:0;background:#800000}
+.toast{bottom:20px;padding:10px 15px;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;color:#111;box-shadow:2px 2px 0 #000;font:bold 12px Tahoma,"Microsoft JhengHei",sans-serif;letter-spacing:0;transition:opacity .12s,transform .12s}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:850px){.box-inner{min-height:170px}.box-door{height:80px}}
+@media(max-width:620px){body{padding:10px 7px 24px}.shell{padding:0 9px 9px}.masthead{margin:0 -9px;padding:7px}.masthead-right{gap:7px;font-size:8px}.masthead-right:after{font-size:11px;padding:2px}.hero{padding:17px 2px 13px}.hero-seal{min-width:92px;padding:7px}.cabinet{padding:8px}.cabinet-inner{padding:9px 7px}.box-grid{gap:7px}.box-inner{min-height:150px;margin:2px;padding:7px 6px}.box-door{height:68px;margin:8px 2px 7px}.nameplate{font-size:10px}.box-foot{font-size:7px}.cabinet-bottom{align-items:stretch;flex-direction:column}.deposit-btn{justify-content:center}.bottom-note{font-size:8px}.footer{font-size:7px}.dialog{padding:8px}.dialog-top{margin-bottom:10px}.dialog h2{font-size:16px}.envelope-card{grid-template-columns:62px minmax(0,1fr);gap:8px}.envelope-art{height:54px}.envelope-date{grid-column:2;text-align:left}.letter-sheet{padding:22px 16px;min-height:300px}.letter-watermark{right:20px;top:19px;width:44px;height:44px}.letter-fields{grid-template-columns:1fr}.key-stage{height:108px}}
+@media(max-width:380px){.brand-name{font-size:11px}.brand-mark{width:25px;height:25px}.masthead-right{display:none}.box-inner{min-height:142px}.box-door{height:61px}.box-topline{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
